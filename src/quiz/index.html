@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{BRAND}}: Are we on the same page?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, calm, private; few hues and plenty of air
+   IDEA: two people filling the same card separately, then laying the cards side by side
+   PICTURE: two overlapping rings that become the result; per-topic rows with two dots on one line
+   COLOUR and TYPE: deep teal ground, marigold accent, rose support; Young Serif titles + Figtree body
+   LAYOUT: one calm column, one question per screen, report as ruled rows */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e1d1f);--ink:light-dark(#1b2224,#eef3f2);--mut:light-dark(#5b6668,#a6b4b3);
+ --teal:light-dark(#0f5257,#57b3b0);--tealbg:light-dark(#0f5257,#0b3a3d);--gold:#e8a317;--rose:light-dark(#c9505a,#ef8a92);
+ --line:light-dark(#e3e8e8,#24393b);--card:light-dark(#f5f8f8,#132a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,50px)}h2{font-size:clamp(26px,4.4vw,34px)}h3{font-size:20px}
+.hero{background:var(--tealbg);color:#fff;padding:clamp(28px,5vw,60px) max(5vw,16px)}
+.hero .in{max-width:980px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.hero p{color:#d5e7e6;max-width:34em}
+.brand{font:600 15px Figtree;letter-spacing:.02em;color:var(--gold);margin-bottom:18px}
+.wrap{max-width:680px;margin:auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Figtree;cursor:pointer;background:var(--gold);color:#1b1404;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.small{font-size:14px;color:var(--mut)}
+.hero .small{color:#b9d3d1}
+.card{background:var(--card);border-radius:18px;padding:22px;margin:16px 0}
+input,textarea{width:100%;font:16px Figtree;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;font-size:14px;word-break:break-all}
+label{font-weight:600;display:block;margin:14px 0 6px}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 22px}.prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.topic{font-weight:600;color:var(--teal);font-size:14px}
+.q{font-family:"Young Serif",serif;font-size:clamp(22px,4vw,28px);line-height:1.2;margin:8px 0 22px;min-height:3em}
+.opts{display:grid;gap:10px}
+.opt{min-height:52px;text-align:left;padding:12px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Figtree;cursor:pointer}
+.opt:hover{border-color:var(--teal)}.opt.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.link{background:none;border:0;color:var(--teal);font:600 15px Figtree;cursor:pointer;min-height:44px;padding:0}
+.score{font-family:"Young Serif",serif;font-size:clamp(56px,12vw,88px);color:var(--teal);line-height:1}
+.trow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bar{height:10px;background:var(--line);border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px}
+.num{text-align:right;font-weight:600;white-space:nowrap}
+.gap{padding:16px 0;border-bottom:1px solid var(--line)}
+.gap .ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px;font-size:15px}
+.gap .ans div{background:var(--card);border-radius:10px;padding:8px 12px}
+.gap b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.dot1{color:var(--teal)}.dot2{color:var(--rose)}
+ul.starters{padding-left:1.1em}ul.starters li{margin:6px 0}
+.note{border-left:3px solid var(--gold);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
+footer{padding:28px max(5vw,16px);text-align:center;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+svg.rings{width:100%;height:auto;max-height:300px}
+@media(max-width:700px){.hero .in{grid-template-columns:minmax(0,1fr)}svg.rings{max-height:200px}.trow{grid-template-columns:minmax(0,1fr) 3.2em}.trow .bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer>
+  <p>{{BRAND}} is a conversation guide, not a psychological test or diagnosis. Your answers stay on your device; nothing is stored on a server.</p>
+  <p>If you or your partner feel unsafe, or are struggling with your mental health, call Tele-MANAS on <b>14416</b> (free, 24/7, India).</p>
+</footer>
+<script>
+{
+const CFG = {brand: "{{BRAND}}", site: "{{SITE_URL}}", booking: "{{BOOKING_URL}}"}; // set site + booking URL when live
+const LIK = ["Strongly disagree","Disagree","Not sure","Agree","Strongly agree"];
+const T = [
+ ["Money",[
+  "We should put most of our income into shared accounts.",
+  "Sending money to our parents regularly after marriage is right, even if it slows our own savings.",
+  "Any purchase over ₹25,000 should be decided together.",
+  "Saving for the future matters more than enjoying money now."]],
+ ["Careers & work",[
+  "Both of us should keep working full-time after marriage.",
+  "I'd move to another city for my partner's career.",
+  "If one of us earns much more, that person's career should come first.",
+  "Either of us can take a career break (for children, study or health) without it being a problem."]],
+ ["Family & in-laws",[
+  {q:"After marriage, I'd like us to live…",o:["With my parents","With my partner's parents","On our own, near family","On our own, wherever life takes us","Not sure yet"]},
+  "Our parents should have a say in our major decisions.",
+  "If my partner and my parents disagree, I should usually support my partner.",
+  "Spending festivals and holidays equally with both families matters to me."]],
+ ["Home & lifestyle",[
+  {q:"Ideally, we'd make our home in…",o:["A big city","A smaller city or our hometown","Another country","Anywhere is fine","Not sure yet"]},
+  "Buying our own home soon is a high priority.",
+  "A tidy, well-organised home matters a lot to me.",
+  "I'd like us to have friends and family over often."]],
+ ["Children",[
+  {q:"I'd like to have children…",o:["Within 2 years of marriage","After 2–5 years","Maybe, later","No, I don't want children","Not sure yet"]},
+  {q:"The number of children I'd like is…",o:["One","Two","Three or more","None","Not sure yet"]},
+  "Grandparents should be closely involved in raising our children.",
+  "Childcare should be shared equally between us."]],
+ ["Home responsibilities",[
+  "Housework should be split equally, whatever our jobs are.",
+  "Paying for help at home (a cook or cleaner) is worth it, even if it's expensive.",
+  "Bills, paperwork and planning should be shared, not left to one person.",
+  "Whoever earns less should do more of the work at home."]],
+ ["Communication & conflict",[
+  "When we disagree, I'd rather talk it out right away than take time to cool off.",
+  "It's okay to involve family or friends when we have a serious disagreement.",
+  "I find it easy to say sorry first.",
+  "Knowing each other's phone passwords is normal in a marriage."]],
+ ["Affection & intimacy",[
+  "Daily physical affection (hugs, holding hands) matters a lot to me.",
+  "We should talk openly about our expectations of physical intimacy before marriage.",
+  "Time alone together every week is a must, however busy we are.",
+  "I'm comfortable with affection in public."]],
+ ["Faith, values & traditions",[
+  "Religious practice will be an important part of our home.",
+  "Following family traditions and rituals matters to me, even when it's inconvenient.",
+  "Our children should be raised in a particular faith or tradition.",
+  "Big, expensive weddings and family functions are worth the cost."]],
+ ["Personal space & habits",[
+  "Time with my own friends, without my partner, is important to me.",
+  "Drinking alcohol at social events is fine with me.",
+  "Health and fitness should be a shared priority for us.",
+  "I regularly need time alone to recharge."]]
+];
+const STARTERS = {
+ "Money":["What did money look like in each of our homes growing up?","How much would each of us want to spend without asking the other first?","Who are we each responsible for supporting financially, now and in 10 years?"],
+ "Careers & work":["Where do we each want to be in our careers in 5 years?","What would happen if one of us got a great job in another city?","How would we handle it if one of us wanted to stop working for a while?"],
+ "Family & in-laws":["What does a 'good son-in-law' or 'good daughter-in-law' mean in each of our families?","How will we decide when parents' advice becomes too much?","Where will we spend the first Diwali, Eid or Christmas after the wedding?"],
+ "Home & lifestyle":["Describe a normal Sunday in our home five years from now.","What are our must-haves and deal-breakers for where we live?","How often is 'often' when it comes to guests?"],
+ "Children":["What did we each like and dislike about how we were raised?","How would we feel if having children took longer than planned?","Who would take leave or change their work when a baby arrives?"],
+ "Home responsibilities":["Let's list every household task and who does it today.","What does 'equal' mean to each of us at home?","Which chores do we each hate, and which don't we mind?"],
+ "Communication & conflict":["How did our parents argue, and what do we want to do differently?","What do we each need when we're upset: space, or to talk?","What is private between the two of us, and what can be shared with family?"],
+ "Affection & intimacy":["How do we each like to show and receive love?","What expectations or worries do we have about physical intimacy?","How will we protect time for just the two of us?"],
+ "Faith, values & traditions":["Which traditions are non-negotiable for each of us, and which are flexible?","How would we handle it if our families expect different rituals?","What values do we most want our home to stand for?"],
+ "Personal space & habits":["How much time apart feels healthy to each of us?","Are there habits of the other's that worry us, even slightly?","What does a perfect weekend look like for each of us alone?"]
+};
+const Q = []; T.forEach(([t,qs])=>qs.forEach(q=>Q.push(typeof q==="string"?{t,q,o:LIK,lik:1}:{t,q:q.q,o:q.o,lik:0})));
+const S = {view:"home", mode:"", p:[{n:"",a:[]},{n:"",a:[]}], who:0, i:0, msg:""};
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec = s => { s=s.trim().replace(/^.*?(SAATH1-)/,"").replace(/-/g,"+").replace(/_/g,"/"); return JSON.parse(decodeURIComponent(escape(atob(s)))); };
+const codeFor = arr => "SAATH1-" + enc(arr.map(p=>({n:p.n,a:p.a.join("")})));
+
+function rings(){ return `<svg class="rings" viewBox="0 0 400 260" role="img" aria-label="Two overlapping circles">
+ <defs><radialGradient id="g1" cx=".35" cy=".3"><stop offset="0" stop-color="#7fd0cc"/><stop offset="1" stop-color="#1c7a7e"/></radialGradient>
+ <radialGradient id="g2" cx=".35" cy=".3"><stop offset="0" stop-color="#f6b3b8"/><stop offset="1" stop-color="#c9505a"/></radialGradient></defs>
+ <ellipse cx="200" cy="244" rx="150" ry="10" fill="#000" opacity=".18"/>
+ <circle cx="150" cy="128" r="104" fill="url(#g1)" opacity=".92"/>
+ <circle cx="250" cy="128" r="104" fill="url(#g2)" opacity=".82" style="mix-blend-mode:multiply"/>
+ <path d="M200 42a104 104 0 0 1 0 172a104 104 0 0 1 0-172z" fill="#e8a317" opacity=".95"/>
+ <circle cx="150" cy="128" r="104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+ <circle cx="250" cy="128" r="104" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></svg>`; }
+
+function score(a,b){ // returns 0..1 per question
+  return Q.map((q,i)=>{ const x=+a[i], y=+b[i];
+    if(q.lik) return 1-Math.abs(x-y)/4;
+    if(x===y) return 1; const ns=q.o.length-1; return (x===ns||y===ns)?0.5:0; });
+}
+function render(){
+  const v=S.view, P=S.p;
+  if(v==="home") app.innerHTML = `<section class="hero"><div class="in"><div>
+    <div class="brand">${CFG.brand}</div>
+    <h1>Are we on the same page?</h1>
+    <p>A free, private conversation guide for couples who are engaged, getting to know each other, or newly married. Each of you answers 40 short questions on your own. Then you see where you agree, and the topics worth talking about before they turn into fights.</p>
+    <div class="row"><button class="btn" data-go="same">Start on one phone</button><button class="btn ghost" data-go="sep">Separate phones</button></div>
+    <div class="row"><button class="link" style="color:#fff" data-go="code">I have a code from my partner</button></div>
+    <p class="small">About 8 minutes each. No sign-up. Answers never leave your device unless you share a code.</p>
+    </div><div>${rings()}</div></div></section>
+    <div class="wrap"><h2>How it works</h2>
+    <div class="card"><h3>1. Answer honestly, alone</h3>Don't look at each other's answers. There are no right ones.</div>
+    <div class="card"><h3>2. Compare</h3>See how closely you match across 10 areas, from money and in-laws to children and conflict.</div>
+    <div class="card"><h3>3. Talk</h3>Get your biggest differences and the questions that help you talk about them calmly.</div></div>`;
+  if(v==="name") app.innerHTML = `<div class="wrap"><p class="topic">${S.who? "Partner 2":"Partner 1"}</p>
+    <h2>${S.who? "Now it's your turn":"Let's start with you"}</h2>
+    ${S.who && S.mode==="same" ? `<p class="note">Hand the phone to your partner. ${esc(P[0].n)}'s answers are hidden.</p>`:""}
+    <label for="nm">Your first name</label><input id="nm" maxlength="24" autocomplete="given-name" value="${esc(P[S.who].n)}">
+    <p class="small">Only used to label your answers in the report.</p>
+    <div class="row"><button class="btn" data-go="startq">Begin</button><button class="btn ghost" data-go="home">Back</button></div>
+    <p class="small" id="err">${esc(S.msg)}</p></div>`;
+  if(v==="q"){ const q=Q[S.i], cur=P[S.who].a[S.i];
+    app.innerHTML = `<div class="wrap"><div class="small">${esc(P[S.who].n)} · question ${S.i+1} of ${Q.length}</div>
+    <div class="prog"><i style="width:${(S.i/Q.length*100).toFixed(1)}%"></i></div>
+    <div class="topic">${esc(q.t)}</div><div class="q">${esc(q.q)}</div>
+    <div class="opts">${q.o.map((o,k)=>`<button class="opt ${cur===k?"on":""}" data-ans="${k}">${esc(o)}</button>`).join("")}</div>
+    <div class="nav"><button class="link" data-go="prev">${S.i? "← Previous":"← Back"}</button><span class="small">${q.t}</span></div></div>`; }
+  if(v==="handoff") app.innerHTML = `<div class="wrap"><h2>Thanks, ${esc(P[0].n)}!</h2>
+    ${S.mode==="same" ? `<p>Now pass the phone to your partner. Your answers stay hidden until they finish.</p><div class="row"><button class="btn" data-go="p2">I'm the partner, continue</button></div>`
+    : `<p>Send this code to your partner. They open ${CFG.brand}, choose <b>"I have a code from my partner"</b>, and paste it in. When they finish, they'll send you a code to see your results together.</p>
+      <textarea readonly id="cd">${codeFor([P[0]])}</textarea>
+      <div class="row"><button class="btn" data-go="copy">Copy code</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Let's do this couples quiz. Paste this code in "+CFG.brand+(CFG.site?" ("+CFG.site+")":"")+": "+codeFor([P[0]]))}">Send on WhatsApp</a></div>
+      <p class="small" id="cpm"></p>`}</div>`;
+  if(v==="code") app.innerHTML = `<div class="wrap"><h2>Paste your partner's code</h2>
+    <p>It starts with <b>SAATH1-</b>. It works for a code to answer as partner 2, or a finished results code.</p>
+    <textarea id="ci" placeholder="SAATH1-..."></textarea>
+    <div class="row"><button class="btn" data-go="usecode">Continue</button><button class="btn ghost" data-go="home">Back</button></div>
+    <p class="small" style="color:var(--rose)">${esc(S.msg)}</p></div>`;
+  if(v==="report") app.innerHTML = report();
+  window.scrollTo(0,0);
+}
+function report(){
+  const [A,B]=S.p, sc=score(A.a,B.a), overall=Math.round(sc.reduce((x,y)=>x+y,0)/sc.length*100);
+  const tops=T.map(([t])=>{const ix=Q.map((q,i)=>q.t===t?i:-1).filter(i=>i>=0);return {t,v:Math.round(ix.reduce((s,i)=>s+sc[i],0)/ix.length*100)}});
+  const col=v=> v>=80?"var(--teal)":v>=60?"var(--gold)":"var(--rose)";
+  const gaps=Q.map((q,i)=>({q,i,s:sc[i]})).filter(g=>g.s<=0.5).sort((x,y)=>x.s-y.s).slice(0,8);
+  const sync=sc.filter(s=>s>=0.75).length;
+  const low=[...tops].sort((x,y)=>x.v-y.v).slice(0,3);
+  const ansTxt=(p,i)=> esc(Q[i].o[+p.a[i]]);
+  const code=codeFor([A,B]);
+  return `<section class="hero"><div class="in"><div><div class="brand">${CFG.brand} · results</div>
+    <h1>${esc(A.n)} & ${esc(B.n)}</h1><div class="score" style="color:var(--gold)">${overall}%</div>
+    <p>overall match across 40 questions. You're in sync on <b>${sync}</b> of them and have <b>${gaps.length? gaps.length+(gaps.length===8?"+":""):"no"}</b> big differences to talk about.</p></div><div>${rings()}</div></div></section>
+  <div class="wrap">
+    <p class="note">A lower match isn't bad news. It shows you what to discuss now, calmly, instead of discovering it after the wedding. Most couples have a few big differences.</p>
+    <h2>By topic</h2>
+    ${tops.map(x=>`<div class="trow"><span>${esc(x.t)}</span><div class="bar"><i style="width:${x.v}%;background:${col(x.v)}"></i></div><span class="num">${x.v}%</span></div>`).join("")}
+    <h2 style="margin-top:36px">Talk about these first</h2>
+    ${gaps.length? gaps.map(g=>`<div class="gap"><div>${esc(g.q.q)}</div><div class="ans"><div><b class="dot1">${esc(A.n)}</b>${ansTxt(A,g.i)}</div><div><b class="dot2">${esc(B.n)}</b>${ansTxt(B,g.i)}</div></div></div>`).join("")
+      : `<p>No big differences. Lovely. Still worth talking through the starters below.</p>`}
+    <h2 style="margin-top:36px">Questions to ask each other</h2>
+    ${low.map(x=>`<h3>${esc(x.t)}</h3><ul class="starters">${STARTERS[x.t].map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`).join("")}
+    <p class="small">Tip: pick one topic per evening. Each person speaks for 5 minutes without interruption, then swap.</p>
+    <div class="card"><h3>Want help with these conversations?</h3>
+      <p>A pre-marriage counselling session can help you work through your differences with a neutral guide.</p>
+      ${CFG.booking? `<a class="btn" target="_blank" rel="noopener" href="${esc(CFG.booking)}">Book a session</a>`:`<p class="small">Booking opens soon.</p>`}</div>
+    <h3>Save or share your results</h3>
+    <p class="small">This code opens these results again. Send it to your partner or keep it. It holds only your names and answers.</p>
+    <textarea readonly id="cd">${code}</textarea>
+    <div class="row"><button class="btn" data-go="copy">Copy results code</button><button class="btn ghost" data-go="restart">Start again</button></div>
+    <p class="small" id="cpm"></p></div>`;
+}
+app.addEventListener("click", e=>{
+  const b=e.target.closest("[data-go],[data-ans]"); if(!b) return;
+  if(b.dataset.ans!==undefined){ S.p[S.who].a[S.i]=+b.dataset.ans;
+    if(S.i<Q.length-1){S.i++; render(); return;}
+    if(S.who===0){S.view="handoff";} else {S.view="report";} render(); return; }
+  const g=b.dataset.go; S.msg="";
+  if(g==="home"||g==="restart"){ if(g==="restart"){S.p=[{n:"",a:[]},{n:"",a:[]}];} S.view="home"; S.who=0; }
+  else if(g==="same"||g==="sep"){ S.mode=g; S.who=0; S.view="name"; }
+  else if(g==="code"){ S.view="code"; }
+  else if(g==="startq"){ const n=document.getElementById("nm").value.trim(); if(!n){S.msg="Please add your first name."; render(); return;} S.p[S.who].n=n; S.i=0; S.view="q"; }
+  else if(g==="prev"){ if(S.i>0) S.i--; else S.view="name"; }
+  else if(g==="p2"){ S.who=1; S.view="name"; }
+  else if(g==="copy"){ const t=document.getElementById("cd"); const m=document.getElementById("cpm");
+    navigator.clipboard.writeText(t.value).then(()=>{m.textContent="Copied.";},()=>{t.select(); m.textContent="Select the code above and copy it.";}); return; }
+  else if(g==="usecode"){ try{ const d=dec(document.getElementById("ci").value);
+      const ok=p=>p&&typeof p.n==="string"&&typeof p.a==="string"&&p.a.length===Q.length&&/^[0-4]+$/.test(p.a);
+      if(!Array.isArray(d)||!d.every(ok)) throw 0;
+      S.p[0]={n:d[0].n.slice(0,24),a:[...d[0].a].map(Number)};
+      if(d[1]){ S.p[1]={n:d[1].n.slice(0,24),a:[...d[1].a].map(Number)}; S.view="report"; }
+      else { S.mode="sep"; S.who=1; S.p[1]={n:"",a:[]}; S.view="name"; }
+    }catch(_){ S.msg="That code doesn't look right. Copy the whole code, starting with SAATH1-."; } }
+  render();
+});
+render();
+}
+</script>
+<p style="text-align:center;margin:30px 0;font-size:14px"><a href="../">← {{BRAND}} home</a></p>
+</body>
+</html>
