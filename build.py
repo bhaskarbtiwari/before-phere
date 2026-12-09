@@ -1,5 +1,5 @@
 """Builds the static site into public/ by filling {{PLACEHOLDERS}} from brand.json.
-Rename the brand: edit brand.json and push. GitLab CI runs this automatically."""
+Rename the brand: edit brand.json and push. GitHub Actions runs this automatically."""
 import json, shutil
 from pathlib import Path
 
